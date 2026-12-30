@@ -1,49 +1,53 @@
-# Automated Climate Control System 🌡️
+# Automated Climate Control System
 
-An Arduino-based environmental monitoring and alarm prototype that measures temperature and humidity, compares readings with configurable thresholds, and provides visual and audible feedback when conditions enter a warning state.
+An Arduino-based environmental monitoring prototype that reads temperature and humidity, evaluates configurable thresholds, and provides visual and audible alerts.
 
-## ✨ Features
+## Overview
 
-- Real-time temperature monitoring using an analog temperature sensor
-- Humidity monitoring with five-sample smoothing
-- Adjustable temperature threshold mapped to a 20–40°C range
-- 16×2 I2C LCD status display
-- 24-pixel NeoPixel ring for system-state indication
-- Buzzer and digital alarm output for warning conditions
-- Separate normal, warning, and freezing states
-- Custom LCD status icons
-- State-change detection to avoid repeatedly triggering the buzzer
+The system combines sensor readings with a user-adjustable temperature threshold. An LCD displays system status, while a NeoPixel ring, buzzer, and alarm output communicate changes in environmental conditions.
 
-## 🧠 System Logic
+## Features
+
+- Temperature monitoring with an analog sensor.
+- Humidity monitoring with five-sample smoothing.
+- Adjustable temperature threshold mapped to 20–40°C.
+- 16×2 I2C LCD status display.
+- 24-pixel NeoPixel ring for state indication.
+- Buzzer and digital alarm output.
+- Normal, warning, and freezing states.
+- State-change detection to avoid repeatedly triggering the buzzer.
+
+## System flow
 
 ```text
-Temperature sensor ──┐
-Humidity sensor ─────┼──> Arduino ──> LCD
-Threshold control ───┘        ├──> NeoPixel ring
-                              ├──> Buzzer
-                              └──> Alarm output
+Temperature sensor ─┐
+Humidity sensor ────┼──> Arduino ──> LCD
+Threshold control ──┘       ├──────> NeoPixel ring
+                            ├──────> Buzzer
+                            └──────> Alarm output
 ```
 
-| State | Condition | Feedback |
-|---|---|---|
-| Normal | Temperature below configured threshold and humidity ≤ 70% | Normal/green indication |
-| Warning | Temperature above threshold or humidity > 70% | Warning indication + buzzer + alarm |
-| Freezing | Temperature < 0°C | Freezing indication + buzzer + alarm |
+## Operating states
 
-## 🛠️ Hardware
+| State | Condition | Output |
+|---|---|---|
+| Normal | Temperature is below the configured threshold and humidity is at or below 70% | Normal status indication |
+| Warning | Temperature exceeds the threshold or humidity is above 70% | Warning indication and alarm |
+| Freezing | Temperature is below 0°C | Freezing indication and alarm |
+
+## Hardware
 
 - Arduino-compatible microcontroller
 - Analog temperature sensor
 - Analog humidity/moisture sensor
-- Potentiometer for temperature-threshold adjustment
+- Potentiometer
 - 16×2 I2C LCD
 - 24-pixel NeoPixel ring
-- Buzzer
-- Digital alarm output / external alarm circuit
+- Buzzer and external alarm circuit
 
-## 🔌 Pin Configuration
+## Pin map
 
-| Component | Pin |
+| Component | Arduino pin |
 |---|---:|
 | NeoPixel ring | D6 |
 | Alarm output | D2 |
@@ -52,9 +56,15 @@ Threshold control ───┘        ├──> NeoPixel ring
 | Threshold potentiometer | A1 |
 | Humidity sensor | A2 |
 
-## 📚 Arduino Libraries
+## Build and upload
 
-The main sketch uses:
+1. Open `sketch_may254a_.ino` in the Arduino IDE.
+2. Install the `LiquidCrystal_I2C` and `Adafruit_NeoPixel` libraries.
+3. Wire the components using the pin map above.
+4. Select the correct board and serial port.
+5. Upload the sketch and adjust the potentiometer to set the warning threshold.
+
+The sketch uses:
 
 ```cpp
 #include <Wire.h>
@@ -62,29 +72,18 @@ The main sketch uses:
 #include <Adafruit_NeoPixel.h>
 ```
 
-Install `LiquidCrystal_I2C` and `Adafruit_NeoPixel` through the Arduino IDE's library manager.
+## Repository contents
 
-## 🚀 Getting Started
-
-1. Open `sketch_may254a_.ino` in the Arduino IDE.
-2. Install the required libraries.
-3. Connect the components according to the pin table.
-4. Select the correct Arduino board and serial port.
-5. Upload the sketch.
-6. Adjust the potentiometer to configure the temperature warning threshold.
-
-## 📁 Repository Contents
-
-- `sketch_may254a_.ino` — primary Arduino implementation.
-- `sketch_may254b.ino` — additional sketch variant.
+- `sketch_may254a_.ino` — primary Arduino sketch.
+- `sketch_may254b.ino` — alternate sketch.
 - `Automated Climate Control System.docx` — project documentation.
-- `Automated-Climate-Control-System (1).pptx` — project presentation.
-- `Dazzling Jarv.png` — project visual/asset.
+- `Automated-Climate-Control-System (1).pptx` — presentation.
+- `Dazzling Jarv.png` — project visual asset.
 
-## 📌 Project Status
+## Project status
 
-Completed academic/prototype project demonstrating embedded sensing, threshold-based control, hardware feedback, and state-machine-style logic.
+Completed academic prototype demonstrating embedded sensing, threshold-based control, and hardware feedback.
 
-## 👤 Author
+## Author
 
-**Afif Faour** — https://github.com/AfifFaour
+**Afif Faour** · [GitHub](https://github.com/AfifFaour)
