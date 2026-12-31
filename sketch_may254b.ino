@@ -1,5 +1,5 @@
 
-//this code for the Micro:Bit. Python codeMake that can be read by the Micro:Bit
+// Micro:Bit MakeCode Python for the automated climate control system.
 
 
 menu_state = 0 
